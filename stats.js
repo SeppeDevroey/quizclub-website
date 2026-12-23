@@ -1,9 +1,11 @@
 export function getTot(p) {
-  return p.r1 + p.r2;
+  let r1 = p.r1 == null ? 0 : p.r1;
+  let r2 = p.r2 == null ? 0 : p.r2;
+  return r1 + r2;
 }
 
 export function medaille(t) {
-  if (t > 35) {
+  if (t >= 35) {
     return 'goud';
   } else if (t >= 30) {
     return 'zilver';
@@ -16,8 +18,11 @@ export function medaille(t) {
 export function winnaar(lijst) {
   let w = lijst[0];
   for (let i = 0; i < lijst.length; i++) {
-    let x = lijst[i].r1 + lijst[i].r2;
-    if (x > w.r1 + w.r2) {
+    let x = getTot(lijst[i]);
+    let wTotaal = getTot(w);
+    let r2 = lijst[i].r2 == null ? 0 : lijst[i].r2;
+    let wR2 = w.r2 == null ? 0 : w.r2;
+    if (x > wTotaal || (x == wTotaal && r2 > wR2)) {
       w = lijst[i];
     }
   }
@@ -27,7 +32,7 @@ export function winnaar(lijst) {
 export function aantalGeslaagden(lijst) {
   let geslaagd = 0;
   for (let i = 0; i < lijst.length; i++) {
-    let t = lijst[i].r1 + lijst[i].r2;
+    let t = getTot(lijst[i]);
     if (t >= 20) geslaagd++;
   }
   return geslaagd;
@@ -36,7 +41,7 @@ export function aantalGeslaagden(lijst) {
 export function gemiddelde(lijst) {
   let s = 0;
   for (let i = 0; i < lijst.length; i++) {
-    s = s + lijst[i].r1 + lijst[i].r2;
+    s = s + getTot(lijst[i]);
   }
-  return s / 8;
+  return s / lijst.length;
 }

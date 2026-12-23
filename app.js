@@ -47,7 +47,7 @@ const server = http.createServer(function (req, res) {
       let p = data[i];
       let t = getTot(p);
       let kleur = t >= 20 ? 'groen' : 'rood';
-      html += '<tr class="' + kleur + '"><td>' + p.naam + '</td><td>' + p.r1 + '</td><td>' + p.r2 +
+      html += '<tr class="' + kleur + '"><td>' + p.naam + '</td><td>' + (p.r1 == null ? 0 : p.r1) + '</td><td>' + (p.r2 == null ? 0 : p.r2) +
         '</td><td>' + t + '</td><td>' + medaille(t) + '</td></tr>';
     }
     html += '</table>';
@@ -88,7 +88,7 @@ const server = http.createServer(function (req, res) {
     for (let i = 0; i < arch.length; i++) {
       if (arch[i].naam == naam) {
         let t = getTot(arch[i]);
-        html += '<tr><td>' + arch[i].datum + '</td><td>' + arch[i].r1 + '</td><td>' + arch[i].r2 + '</td><td>' + t + '</td></tr>';
+        html += '<tr><td>' + arch[i].datum + '</td><td>' + (arch[i].r1 == null ? 0 : arch[i].r1) + '</td><td>' + (arch[i].r2 == null ? 0 : arch[i].r2) + '</td><td>' + t + '</td></tr>';
       }
     }
     html += '</table>' + voet();
