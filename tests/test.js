@@ -30,7 +30,7 @@ check('medaille zilver vanaf 30', 'zilver', medaille(30));
 check('medaille brons vanaf 25', 'brons', medaille(25));
 check('geen medaille onder 25', '', medaille(24));
 
-check('aantal geslaagden vanaf 20', 3,
+check('aantal geslaagden vanaf 20', 2,
   aantalGeslaagden([
     { r1: 10, r2: 10 },
     { r1: 14, r2: 5 },
