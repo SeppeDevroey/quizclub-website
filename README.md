@@ -22,39 +22,80 @@ Stuur geen pull requests naar deze repository. Je werk blijft in je eigen fork.
 
 # Website van de quizclub
 
-*Hieronder staat de README van de vorige beheerder. Ze is niet meer helemaal juist.*
+De website toont de resultaten van de laatste quizavond, biedt een overzicht van
+het archief en maakt het mogelijk om de resultaten per speler te bekijken.
 
-website voor de quizclub. toont de scores van de laatste quizavond en het archief van alle avonden.
+## Starten
 
-## starten
+1. Installeer de afhankelijkheden:
 
+   ```bash
+   npm install
+   ```
+
+2. Maak een lokaal configuratiebestand:
+
+   ```bash
+   copy .env.example .env
+   ```
+
+3. Vul in `.env` achter `SITE_CODE=` de code in die in `NOTES.txt` vermeld staat.
+
+4. Start de server:
+
+   ```bash
+   node --env-file=.env app.js
+   ```
+
+5. Open in je browser:
+
+   ```text
+   http://localhost:3000
+   ```
+
+## Tests uitvoeren
+
+Voer vanuit de hoofdmap van het project het volgende commando uit:
+
+```bash
+node tests/test.js
 ```
-npm install
-cp .env.example .env
-```
 
-zet daarna de code van de club in .env, achter SITE_CODE= (de code staat in NOTES.txt). start dan de server:
+Het commando toont per controle of de berekening lukt. Het eindigt met een
+foutstatus als een of meerdere controles mislukken.
 
-```
-node --env-file=.env app.js
-```
+## Bestand met de quizgegevens
 
-ga dan naar http://localhost:8080
+De resultaten van de laatste quizavond staan in `data/scores.json`.
 
-## regels van de quiz
+De gegevens van het archief staan in `uitslagen.csv`. Deze bestanden worden
+doorgezocht door `app.js`; de berekeningen staan in `stats.js`.
 
-- 2 rondes, elke ronde 0 tot en met 20 punten
-- totaal = ronde 1 + ronde 2
-- geslaagd met een totaal van minstens 20
-- gemiddelde = alle totalen samen, gedeeld door het aantal spelers
-- een gemiste ronde telt als 0
-- medailles: goud vanaf 35, zilver vanaf 30, brons vanaf 25
-- winnaar = hoogste totaal. bij een gelijk totaal wint de hoogste score in ronde 2. is dat ook gelijk, dan de eerste in de lijst
+## Regels van de quiz
 
-## publiceren
+- Er zijn 2 rondes.
+- Elke ronde krijgt een score van 0 tot en met 20 punten.
+- Het totaalscore is de som van ronde 1 en ronde 2.
+- Een speler is geslaagd bij een totaalscore van minstens 20 punten.
+- De gemiddelde score is de som van alle totaalscores gedeeld door het aantal spelers.
+- Een gemiste ronde telt als 0 punten.
+- De medailles zijn:
+  - Goud vanaf 35 punten.
+  - Zilver vanaf 30 punten.
+  - Brons vanaf 25 punten.
+- De winnaar heeft de hoogste totaalscore.
+- Bij een gelijke totaalscore wint de speler met de hoogste score in ronde 2.
+- Als ook ronde 2 gelijk is, wint de eerste speler in de lijst.
 
-ga naar /admin/publiceer, dan gaat de uitslag naar de website van de club. de code staat in .env.
+## Pagina's
 
-## todo
+- `/` toont de resultaten van de laatste quizavond.
+- `/archief` toont het overzicht van alle quizavonden.
+- `/speler?naam=<naam>` toont de resultaten van een speler.
+- `/admin/publiceer` toont de pagina voor het publiceren van een uitslag.
 
-zie NOTES.txt
+## AI gebruik
+
+AI is tot nu toe gebruikt voor het herschrijven en verduidelijken van deze
+projectdocumentatie. AI-aanbevelingen moeten door een ontwikkelaar gecontroleerd
+worden voordat ze in de applicatie worden toegepast.
