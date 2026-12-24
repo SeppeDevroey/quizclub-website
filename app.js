@@ -2,7 +2,7 @@
 // alles staat hier, dan moet je niet zoeken
 import http from 'http';
 import fs from 'fs';
-import { getTot, medaille, winnaar, aantalGeslaagden, gemiddelde } from './stats.js';
+import { getTot, medaille, winnaar, aantalGeslaagden, gemiddelde, avondMetMeesteMedailles } from './stats.js';
 
 const SITE_CODE = process.env.SITE_CODE;
 if (!SITE_CODE) {
@@ -14,8 +14,12 @@ let data = JSON.parse(fs.readFileSync('./data/scores.json', 'utf8'));
 console.log('data geladen', data.length);
 
 function leesArchief() {
-  let tekst = fs.readFileSync('uitslagen.csv', 'utf8');
-  let regels = tekst.split('\n');
+  let pad = 'uitslagen.csv';
+  if (!fs.existsSync(pad)) {
+    pad = './data/uitslagen.csv';
+  }
+  let tekst = fs.readFileSync(pad, 'utf8');
+  let regels = tekst.split(/\r?\n/);
   let res = [];
   for (let i = 1; i < regels.length; i++) {
     let d = regels[i].split(',');
@@ -27,8 +31,8 @@ function leesArchief() {
 
 function kop(titel) {
   return '<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>' + titel +
-    '</title><link rel="stylesheet" href="/style.css"></head><body>' +
-    '<nav><a href="/">Laatste quizavond</a> <a href="/archief">Archief</a></nav>';
+    '</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/winter.css"></head><body>' +
+    '<nav><a href="/">Laatste quizavond</a> <a href="/archief">Archief</a> <a href="/avond-meeste-medailles">Meeste medailles</a></nav>';
 }
 
 function voet() {
@@ -94,8 +98,29 @@ const server = http.createServer(function (req, res) {
     html += '</table>' + voet();
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(html);
+  } else if (url.pathname == '/avond-meeste-medailles') {
+    let beste = avondMetMeesteMedailles(leesArchief());
+    let html = kop('Avond met de meeste medailles');
+    html += '<h1>Avond met de meeste medailles</h1>';
+    if (beste.datum == null) {
+      html += '<p>Het archief bevat geen quizavonden.</p>';
+    } else {
+      html += '<p>Datum: <strong>' + beste.datum + '</strong></p>';
+      html += '<p>Medailles: <strong>' + beste.aantal + '</strong></p>';
+      html += '<table><tr><th>Naam</th><th>Ronde 1</th><th>Ronde 2</th><th>Totaal</th><th>Medaille</th></tr>';
+      for (let i = 0; i < beste.spelers.length; i++) {
+        let speler = beste.spelers[i];
+        let totaal = getTot(speler);
+        html += '<tr><td>' + speler.naam + '</td><td>' + speler.r1 + '</td><td>' + speler.r2 +
+          '</td><td>' + totaal + '</td><td>' + medaille(totaal) + '</td></tr>';
+      }
+      html += '</table>';
+    }
+    html += voet();
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(html);
   } else if (url.pathname == '/admin/publiceer') {
-    console.log('publiceren met code ' + SITE_CODE);
+    console.log('publiceerroute geopend');
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(kop('Publiceren') + '<p>Uitslag verstuurd naar de website van de club.</p>' + voet());
   } else if (url.pathname == '/lib/confetti.js') {
@@ -104,6 +129,9 @@ const server = http.createServer(function (req, res) {
   } else if (url.pathname == '/style.css') {
     res.writeHead(200, { 'Content-Type': 'text/css' });
     res.end(fs.readFileSync('public/style.css'));
+  } else if (url.pathname == '/winter.css') {
+    res.writeHead(200, { 'Content-Type': 'text/css' });
+    res.end(fs.readFileSync('public/winter.css'));
   } else {
     res.writeHead(404);
     res.end('niet gevonden');
@@ -111,4 +139,4 @@ const server = http.createServer(function (req, res) {
 });
 
 server.listen(3000);
-console.log('server draait, code ' + SITE_CODE);
+console.log('server draait op poort 3000');

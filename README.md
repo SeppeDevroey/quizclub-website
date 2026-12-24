@@ -39,7 +39,7 @@ het archief en maakt het mogelijk om de resultaten per speler te bekijken.
    copy .env.example .env
    ```
 
-3. Vul in `.env` achter `SITE_CODE=` de code in die in `NOTES.txt` vermeld staat.
+3. Vul in `.env` achter `SITE_CODE=` de clubcode in. Houd `.env` lokaal en deel hem niet.
 
 4. Start de server:
 
@@ -86,12 +86,14 @@ doorgezocht door `app.js`; de berekeningen staan in `stats.js`.
 - De winnaar heeft de hoogste totaalscore.
 - Bij een gelijke totaalscore wint de speler met de hoogste score in ronde 2.
 - Als ook ronde 2 gelijk is, wint de eerste speler in de lijst.
+- een pagine die toont de avond waar de meeste medialles verdient zijn, als meerdere avonden de hoogste verdiende medialles dan is de eerste avond in orde getoont
 
 ## Pagina's
 
 - `/` toont de resultaten van de laatste quizavond.
 - `/archief` toont het overzicht van alle quizavonden.
 - `/speler?naam=<naam>` toont de resultaten van een speler.
+- `/avond-meeste-medailles` toont de eerste quizavond met het hoogste aantal verdiende medailles.
 - `/admin/publiceer` toont de pagina voor het publiceren van een uitslag.
 
 ## AI gebruik
@@ -99,3 +101,4 @@ doorgezocht door `app.js`; de berekeningen staan in `stats.js`.
 AI is tot nu toe gebruikt voor het herschrijven en verduidelijken van deze
 projectdocumentatie. AI-aanbevelingen moeten door een ontwikkelaar gecontroleerd
 worden voordat ze in de applicatie worden toegepast.
+AI heeft een feature aangemaakt voor een pagina die de avond met de meeste verdiente medialles toont.

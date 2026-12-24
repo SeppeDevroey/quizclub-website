@@ -45,3 +45,30 @@ export function gemiddelde(lijst) {
   }
   return s / lijst.length;
 }
+
+export function avondMetMeesteMedailles(lijst) {
+  let avonden = {};
+
+  for (let i = 0; i < lijst.length; i++) {
+    let spel = lijst[i];
+    if (!avonden[spel.datum]) {
+      avonden[spel.datum] = { datum: spel.datum, aantal: 0, spelers: [] };
+    }
+    if (medaille(getTot(spel)) != '') {
+      avonden[spel.datum].aantal++;
+      avonden[spel.datum].spelers.push(spel);
+    }
+  }
+
+  let beste = { datum: null, aantal: 0, spelers: [] };
+  let gevonden = false;
+  let datums = Object.keys(avonden);
+  for (let i = 0; i < datums.length; i++) {
+    let avond = avonden[datums[i]];
+    if (!gevonden || avond.aantal > beste.aantal) {
+      beste = avond;
+      gevonden = true;
+    }
+  }
+  return beste;
+}
