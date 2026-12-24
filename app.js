@@ -10,7 +10,7 @@ if (!SITE_CODE) {
   process.exit(1);
 }
 
-let data = JSON.parse(fs.readFileSync('scores.json', 'utf8'));
+let data = JSON.parse(fs.readFileSync('./data/scores.json', 'utf8'));
 console.log('data geladen', data.length);
 
 function leesArchief() {
